@@ -2,7 +2,7 @@
         <html>
         <head>
             <meta charset="UTF-8">
-            <title>PltStyler</title>
+            <title>plt_styler</title>
             <style>
 /* From extension vscode.github */
 /*---------------------------------------------------------------------------------------------
@@ -213,57 +213,57 @@ aside > *:last-child {
         </head>
         <body class="vscode-body vscode-light">
             <span id="markdown-mermaid" aria-hidden="true" data-config="{&quot;darkModeTheme&quot;:&quot;vscode&quot;,&quot;lightModeTheme&quot;:&quot;vscode&quot;,&quot;maxTextSize&quot;:50000,&quot;clickDrag&quot;:&quot;alt&quot;,&quot;showControls&quot;:&quot;onHoverOrFocus&quot;,&quot;resizable&quot;:true,&quot;maxHeight&quot;:&quot;&quot;}"></span>
-				<h1 id="pltstyler">PltStyler</h1>
+				<h1 id="plt_styler">plt_styler</h1>
 <p>A simple package to provide a collection of stylesheets and default values for Python matplotlib figures. The goal is to make it easy to create visually appealing and consistent plots with minimal effort.</p>
 <p>I will add more stylesheets and default values in the future! If you have any suggestions or want to contribute, feel free to open an issue or a pull request.</p>
 <h1 id="installation">Installation</h1>
-<p>You can install PltStyler using pip:</p>
-<pre><code class="language-bash">pip install PltStyler
+<p>You can install plt_styler using pip:</p>
+<pre><code class="language-bash">pip install plt_styler
 </code></pre>
 <h1 id="usage">Usage</h1>
-<p>To use PltStyler, simply import the desired stylesheet and apply it to your matplotlib figures. For example:</p>
+<p>To use plt_styler, simply import the desired stylesheet and apply it to your matplotlib figures. For example:</p>
 <pre><code class="language-python"><span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt
-<span class="hljs-keyword">from</span> PltStyler <span class="hljs-keyword">import</span> PltStyler
+<span class="hljs-keyword">from</span> plt_styler <span class="hljs-keyword">import</span> plt_styler
 
 <span class="hljs-comment"># Apply the default stylesheet</span>
-PltStyler().apply()
+plt_styler().apply()
 
 <span class="hljs-comment"># Apply a predefined stylesheet (e.g., &quot;dark&quot;)</span>
-PltStyler().set_stylesheet(<span class="hljs-string">&quot;dark&quot;</span>).apply()
+plt_styler().set_stylesheet(<span class="hljs-string">&quot;dark&quot;</span>).apply()
 
 <span class="hljs-comment"># Apply a custom stylesheet - must be json (see below for an example)</span>
-PltStyler().set_stylesheet(<span class="hljs-string">&quot;path/to/stylesheet.json&quot;</span>).apply()
+plt_styler().set_stylesheet(<span class="hljs-string">&quot;path/to/stylesheet.json&quot;</span>).apply()
 
 <span class="hljs-comment"># Change the font</span>
-PltStyler().set_font(family=<span class="hljs-string">&quot;Arial&quot;</span>, weight=<span class="hljs-string">&quot;normal&quot;</span>).apply()
+plt_styler().set_font(family=<span class="hljs-string">&quot;Arial&quot;</span>, weight=<span class="hljs-string">&quot;normal&quot;</span>).apply()
 
-<span class="hljs-comment"># Because the PltStyler is a singleton and the methods return the instance itself, you can chain the methods together for conveniently readable code:</span>
-PltStyler().set_stylesheet(<span class="hljs-string">&quot;dark&quot;</span>).set_font(family=<span class="hljs-string">&quot;Arial&quot;</span>, weight=<span class="hljs-string">&quot;normal&quot;</span>).apply()
+<span class="hljs-comment"># Because the plt_styler is a singleton and the methods return the instance itself, you can chain the methods together for conveniently readable code:</span>
+plt_styler().set_stylesheet(<span class="hljs-string">&quot;dark&quot;</span>).set_font(family=<span class="hljs-string">&quot;Arial&quot;</span>, weight=<span class="hljs-string">&quot;normal&quot;</span>).apply()
 
-<span class="hljs-comment"># The PltStyler inclused default parameters for the following plot types:</span>
+<span class="hljs-comment"># The plt_styler inclused default parameters for the following plot types:</span>
 <span class="hljs-comment"># - Line plots</span>
 <span class="hljs-comment"># - Scatter plots</span>
 <span class="hljs-comment"># - Box plots</span>
 <span class="hljs-comment"># - Histograms</span>
 
-lineplot_defaults = PltStyler().get_lineplot_defaults()
+lineplot_defaults = plt_styler().get_lineplot_defaults()
 
 <span class="hljs-comment">## Example</span>
 <span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt
-<span class="hljs-keyword">from</span> PltStyler <span class="hljs-keyword">import</span> PltStyler
+<span class="hljs-keyword">from</span> plt_styler <span class="hljs-keyword">import</span> plt_styler
 
 <span class="hljs-comment"># Create sample data</span>
 x = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>]
 y = [<span class="hljs-number">1</span>, <span class="hljs-number">4</span>, <span class="hljs-number">9</span>, <span class="hljs-number">16</span>, <span class="hljs-number">25</span>]
 
 <span class="hljs-comment"># Apply the stylesheet BEFORE creating the plot</span>
-PltStyler().set_stylesheet(<span class="hljs-string">&quot;bright&quot;</span>).set_font(size=<span class="hljs-number">12</span>, weight=<span class="hljs-string">&quot;bold&quot;</span>).apply()
+plt_styler().set_stylesheet(<span class="hljs-string">&quot;bright&quot;</span>).set_font(size=<span class="hljs-number">12</span>, weight=<span class="hljs-string">&quot;bold&quot;</span>).apply()
 
 <span class="hljs-comment"># Create a sample plot</span>
 fig, ax = plt.subplots(<span class="hljs-number">1</span>,<span class="hljs-number">1</span>, figsize=(<span class="hljs-number">8</span>, <span class="hljs-number">6</span>))
 
 <span class="hljs-comment"># plot the data using the default parameters for line plots</span>
-lineplot_defaults = PltStyler().get_default_parameters(<span class="hljs-string">&quot;lineplot&quot;</span>)
+lineplot_defaults = plt_styler().get_default_parameters(<span class="hljs-string">&quot;lineplot&quot;</span>)
 ax.plot(x, y, **lineplot_defaults)
 
 <span class="hljs-comment"># apply labels and title</span>
