@@ -1,20 +1,21 @@
 ## Dependiencies
-import os
 import json
 import logging
-import numpy as np
+import os
+from typing import Any, NoReturn
+
 import matplotlib.pyplot as plt
-from typing import Dict, Any, List, NoReturn, Union
+import numpy as np
 
 
-class PltStyler:
-    stylesheet: Dict[str, Any]
+class plt_styler:
+    stylesheet: dict[str, Any]
     available_stylesheets: list
     verbose: bool
 
     def __init__(
-        self, stylesheet: Union[str, Dict[str, Any]] = None, verbose: bool = False
-    ) -> "PltStyler":
+        self, stylesheet: str | dict[str, Any] | None = None, verbose: bool = False
+    ) -> "plt_styler":
         # set verbosity level for debug output
         self.verbose = verbose
 
@@ -72,7 +73,7 @@ class PltStyler:
     # %% Colorbar styling method
     def make_colormap(
         self,
-        data: Union[List[Union[int, float]], np.ndarray],
+        data: list[int | float] | np.ndarray,
         cmap: str = "viridis",
         normalize: bool = True,
     ) -> plt.cm.ScalarMappable:
@@ -97,7 +98,7 @@ class PltStyler:
 
     def make_colorbar(
         self,
-        data: Union[List[Union[int, float]], np.ndarray],
+        data: list[int | float] | np.ndarray,
         ax: plt.Axes,
         cmap: str = "viridis",
         label: str = "Colorbar",
@@ -122,7 +123,7 @@ class PltStyler:
 
     def make_color_and_colorbar(
         self,
-        data: Union[List[Union[int, float]], np.ndarray],
+        data: list[int | float] | np.ndarray,
         ax: plt.Axes,
         cmap: str = "viridis",
         alpha: float = 1.0,
@@ -155,7 +156,7 @@ class PltStyler:
 
     def make_RGBA(
         self,
-        data: Union[List[Union[int, float]], np.ndarray],
+        data: list[int | float] | np.ndarray,
         cmap: str = "viridis",
         alpha: float = 1.0,
         normalize: bool = True,
@@ -184,7 +185,7 @@ class PltStyler:
 
     def make_RGB(
         self,
-        data: Union[List[Union[int, float]], np.ndarray],
+        data: list[int | float] | np.ndarray,
         cmap: str = "viridis",
         normalize: bool = True,
     ) -> np.ndarray:
@@ -202,7 +203,7 @@ class PltStyler:
         return rgba_array[:, :3]  # Extract RGB channels, ignore alpha
 
     # %% Default parameters for different plot types
-    def get_default_parameters(self, plot_type: str) -> Dict[str, Any]:
+    def get_default_parameters(self, plot_type: str) -> dict[str, Any]:
         """Return the default parameters for a given plot type by loading them from a JSON file in the default_parameters directory.
         The JSON file should be named after the plot type (e.g., lineplot.json for "lineplot") and contain a dictionary of default parameters.
 
@@ -248,7 +249,7 @@ class PltStyler:
         """
         plt.rc("font", family="DejaVu Sans", weight="bold", size=12)
 
-    def check_available_stylesheets(self) -> List[str]:
+    def check_available_stylesheets(self) -> list[str]:
         """Retrieve a list of available stylesheets by checking the stylesheets directory for JSON files and returning their names without the .json extension.
 
         Returns:
@@ -260,7 +261,7 @@ class PltStyler:
         ]
         return available_stylesheets
 
-    def check_available_default_parameters(self) -> List[str]:
+    def check_available_default_parameters(self) -> list[str]:
         """Check the available default parameters by looking for JSON files in the default_parameters directory and returning their names without the .json extension.
 
         Returns:
@@ -294,8 +295,8 @@ class PltStyler:
     # %% Methods to set and apply stylesheets and fonts
     def set_font(
         self, family: str = "DejaVu Sans", weight: str = "bold", size: int = 12
-    ) -> "PltStyler":
-        """Set the font properties in the stylesheet to the specified values for family, weight, and size. This method updates the font settings in the stylesheet dictionary and returns the PltStyler instance for method chaining.
+    ) -> "plt_styler":
+        """Set the font properties in the stylesheet to the specified values for family, weight, and size. This method updates the font settings in the stylesheet dictionary and returns the plt_styler instance for method chaining.
 
         Args:
             family (str, optional): The font family. Defaults to "DejaVu Sans".
@@ -303,7 +304,7 @@ class PltStyler:
             size (int, optional): The font size. Defaults to 12.
 
         Returns:
-            PltStyler: The PltStyler instance for method chaining.
+            plt_styler: The plt_styler instance for method chaining.
         """
         self.stylesheet["font"]["family"] = family
         self.stylesheet["font"]["weight"] = weight
@@ -311,21 +312,21 @@ class PltStyler:
 
         return self
 
-    def set_style(self, style: str) -> "PltStyler":
-        """Set the matplotlib style in the stylesheet to the specified style name. This method updates the style setting in the stylesheet dictionary and returns the PltStyler instance for method chaining.
+    def set_style(self, style: str) -> "plt_styler":
+        """Set the matplotlib style in the stylesheet to the specified style name. This method updates the style setting in the stylesheet dictionary and returns the plt_styler instance for method chaining.
 
         Args:
             style (str): The matplotlib style name.
 
         Returns:
-            PltStyler: The PltStyler instance for method chaining.
+            plt_styler: The plt_styler instance for method chaining.
         """
         self.stylesheet["style"] = style
 
         return self
 
-    def set_stylesheet(self, stylesheet: Union[str, Dict[str, Any]]) -> "PltStyler":
-        """Set the stylesheet for the PltStyler instance by loading it from a specified source.
+    def set_stylesheet(self, stylesheet: str | dict[str, Any]) -> "plt_styler":
+        """Set the stylesheet for the plt_styler instance by loading it from a specified source.
 
         Args:
             stylesheet (Union[str, Dict[str, Any]]): The stylesheet to load. This can be a string representing the name of a predefined stylesheet (e.g., "dark", "bright") or a path to a custom JSON file containing the stylesheet settings, or it can be a dictionary with the stylesheet settings.
@@ -334,7 +335,7 @@ class PltStyler:
             ValueError: If the provided stylesheet is not a valid string or dictionary.
 
         Returns:
-            PltStyler: The PltStyler instance with the updated stylesheet for method chaining.
+            plt_styler: The plt_styler instance with the updated stylesheet for method chaining.
         """
         # check if the provided stylesheet is a string (path to JSON file) or a dictionary, and load it accordingly
         if isinstance(stylesheet, str):
@@ -361,7 +362,7 @@ class PltStyler:
                 print("Stylesheet provided as a dictionary, using provided settings.")
 
         else:
-            raise ValueError(
+            raise TypeError(
                 "Stylesheet must be either a string (path to JSON file) or a dictionary."
             )
 
