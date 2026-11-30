@@ -4,13 +4,13 @@ A simple package to provide a collection of stylesheets and default values for P
 I will add more stylesheets and default values in the future! If you have any suggestions or want to contribute, feel free to open an issue or a pull request.
 
 # Installation
-You can install py_plt_styler using pip:
+You can install py-plt-styler using pip:
 ```bash
-pip install py_plt_styler
+pip install py-plt-styler
 ```
 
 # Usage
-To use py_plt_styler, simply import the desired stylesheet and apply it to your matplotlib figures. For example:
+To use py-plt-styler, simply import the desired stylesheet and apply it to your matplotlib figures. For example:
 ```python
 import matplotlib.pyplot as plt
 from py_plt_styler import py_plt_styler
