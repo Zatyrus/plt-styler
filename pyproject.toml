@@ -1,5 +1,5 @@
 [project]
-name = "plt-styler"
+name = "py_plt_styler"
 version = "0.0.12"
 description = "A collection of stylesheets and default values for Python matplotlib figures."
 readme = "README.md"
@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [project.scripts]
-plt-styler = "py_plt_styler:main"
+py_plt_styler = "py_plt_styler:main"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
