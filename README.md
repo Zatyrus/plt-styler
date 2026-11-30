@@ -36,7 +36,7 @@ plt_styler().set_stylesheet("dark").set_font(family="Arial", weight="normal").ap
 # - Box plots
 # - Histograms
 
-lineplot_defaults = plt_styler().get_lineplot_defaults()
+lineplot_defaults = plt_styler().get_default_parameters("lineplot")
 
 ## Example
 import matplotlib.pyplot as plt
