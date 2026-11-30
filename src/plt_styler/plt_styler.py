@@ -8,14 +8,14 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-class plt_styler:
+class py_plt_styler:
     stylesheet: dict[str, Any]
     available_stylesheets: list
     verbose: bool
 
     def __init__(
         self, stylesheet: str | dict[str, Any] | None = None, verbose: bool = False
-    ) -> "plt_styler":
+    ) -> "py_plt_styler":
         # set verbosity level for debug output
         self.verbose = verbose
 
@@ -295,8 +295,8 @@ class plt_styler:
     # %% Methods to set and apply stylesheets and fonts
     def set_font(
         self, family: str = "DejaVu Sans", weight: str = "bold", size: int = 12
-    ) -> "plt_styler":
-        """Set the font properties in the stylesheet to the specified values for family, weight, and size. This method updates the font settings in the stylesheet dictionary and returns the plt_styler instance for method chaining.
+    ) -> "py_plt_styler":
+        """Set the font properties in the stylesheet to the specified values for family, weight, and size. This method updates the font settings in the stylesheet dictionary and returns the py_plt_styler instance for method chaining.
 
         Args:
             family (str, optional): The font family. Defaults to "DejaVu Sans".
@@ -304,7 +304,7 @@ class plt_styler:
             size (int, optional): The font size. Defaults to 12.
 
         Returns:
-            plt_styler: The plt_styler instance for method chaining.
+            py_plt_styler: The py_plt_styler instance for method chaining.
         """
         self.stylesheet["font"]["family"] = family
         self.stylesheet["font"]["weight"] = weight
@@ -312,21 +312,21 @@ class plt_styler:
 
         return self
 
-    def set_style(self, style: str) -> "plt_styler":
-        """Set the matplotlib style in the stylesheet to the specified style name. This method updates the style setting in the stylesheet dictionary and returns the plt_styler instance for method chaining.
+    def set_style(self, style: str) -> "py_plt_styler":
+        """Set the matplotlib style in the stylesheet to the specified style name. This method updates the style setting in the stylesheet dictionary and returns the py_plt_styler instance for method chaining.
 
         Args:
             style (str): The matplotlib style name.
 
         Returns:
-            plt_styler: The plt_styler instance for method chaining.
+            py_plt_styler: The py_plt_styler instance for method chaining.
         """
         self.stylesheet["style"] = style
 
         return self
 
-    def set_stylesheet(self, stylesheet: str | dict[str, Any]) -> "plt_styler":
-        """Set the stylesheet for the plt_styler instance by loading it from a specified source.
+    def set_stylesheet(self, stylesheet: str | dict[str, Any]) -> "py_plt_styler":
+        """Set the stylesheet for the py_plt_styler instance by loading it from a specified source.
 
         Args:
             stylesheet (Union[str, Dict[str, Any]]): The stylesheet to load. This can be a string representing the name of a predefined stylesheet (e.g., "dark", "bright") or a path to a custom JSON file containing the stylesheet settings, or it can be a dictionary with the stylesheet settings.
@@ -335,7 +335,7 @@ class plt_styler:
             ValueError: If the provided stylesheet is not a valid string or dictionary.
 
         Returns:
-            plt_styler: The plt_styler instance with the updated stylesheet for method chaining.
+            py_plt_styler: The py_plt_styler instance with the updated stylesheet for method chaining.
         """
         # check if the provided stylesheet is a string (path to JSON file) or a dictionary, and load it accordingly
         if isinstance(stylesheet, str):
