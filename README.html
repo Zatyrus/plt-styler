@@ -2,7 +2,7 @@
         <html>
         <head>
             <meta charset="UTF-8">
-            <title>py&lowbar;plt&lowbar;styler</title>
+            <title>py-plt-styler</title>
             <style>
 /* From extension vscode.github */
 /*---------------------------------------------------------------------------------------------
@@ -139,66 +139,193 @@
         </head>
         <body class="vscode-body vscode-light">
             <span id="markdown-mermaid" aria-hidden="true" data-config="{&quot;darkModeTheme&quot;:&quot;vscode&quot;,&quot;lightModeTheme&quot;:&quot;vscode&quot;,&quot;maxTextSize&quot;:50000,&quot;clickDrag&quot;:&quot;alt&quot;,&quot;showControls&quot;:&quot;onHoverOrFocus&quot;,&quot;resizable&quot;:true,&quot;maxHeight&quot;:&quot;&quot;}"></span>
-				<h1 id="py_plt_styler">py_plt_styler</h1>
-<p>A simple package to provide a collection of stylesheets and default values for Python matplotlib figures. The goal is to make it easy to create visually appealing and consistent plots with minimal effort.</p>
-<p>I will add more stylesheets and default values in the future! If you have any suggestions or want to contribute, feel free to open an issue or a pull request.</p>
-<h1 id="installation">Installation</h1>
-<p>You can install py-plt-styler using pip:</p>
-<pre><code class="language-bash">pip install py-plt-styler
+				<h1 id="py-plt-styler">py-plt-styler</h1>
+<p><strong>Consistent Matplotlib figures with a few lines of Python.</strong></p>
+<p><code>py-plt-styler</code> brings together reusable stylesheets, font settings, plot defaults,
+and colorbar helpers. Use it to give analysis scripts and notebooks a consistent
+appearance while keeping Matplotlib's familiar plotting API.</p>
+<p><a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.12%2B-blue" alt="Python 3.12+"></a>
+<a href="https://pypi.org/project/py-plt-styler/"><img src="https://img.shields.io/pypi/v/py-plt-styler" alt="PyPI"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="License: Apache 2.0"></a></p>
+<p><a href="#installation">Installation</a> · <a href="#tutorial">Tutorial</a> ·
+<a href="#custom-stylesheets">Custom stylesheets</a> · <a href="#development">Development</a> ·
+<a href="#license">License</a></p>
+<h2 id="installation">Installation</h2>
+<p>Requires <strong>Python 3.12+</strong>. Install from PyPI:</p>
+<pre><code class="language-sh">python -m pip install py-plt-styler
 </code></pre>
-<h1 id="usage">Usage</h1>
-<p>To use py-plt-styler, simply import the desired stylesheet and apply it to your matplotlib figures. For example:</p>
+<p>Or add it to a project managed with <a href="https://docs.astral.sh/uv/">uv</a>:</p>
+<pre><code class="language-sh">uv add py-plt-styler
+</code></pre>
+<p>Matplotlib and NumPy are installed automatically. The installation name uses
+hyphens (<code>py-plt-styler</code>); Python imports use underscores (<code>py_plt_styler</code>).</p>
+<h2 id="tutorial">Tutorial</h2>
+<h3 id="style-your-first-figure">Style your first figure</h3>
+<p>Configure the style <strong>before creating the figure</strong>, then pass the plot defaults
+to Matplotlib:</p>
 <pre><code class="language-python"><span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt
 <span class="hljs-keyword">from</span> py_plt_styler <span class="hljs-keyword">import</span> py_plt_styler
 
-<span class="hljs-comment"># Apply the default stylesheet</span>
-py_plt_styler().apply()
+x = [<span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>]
+y = [<span class="hljs-number">0.2</span>, <span class="hljs-number">0.8</span>, <span class="hljs-number">1.5</span>, <span class="hljs-number">2.1</span>, <span class="hljs-number">2.4</span>]
 
-<span class="hljs-comment"># Apply a predefined stylesheet (e.g., &quot;dark&quot;)</span>
-py_plt_styler().set_stylesheet(<span class="hljs-string">&quot;dark&quot;</span>).apply()
+styler = py_plt_styler()
+styler.set_stylesheet(<span class="hljs-string">&quot;bright&quot;</span>).set_font(size=<span class="hljs-number">12</span>, weight=<span class="hljs-string">&quot;normal&quot;</span>).apply()
 
-<span class="hljs-comment"># Apply a custom stylesheet - must be json (see below for an example)</span>
-py_plt_styler().set_stylesheet(<span class="hljs-string">&quot;path/to/stylesheet.json&quot;</span>).apply()
+line_options = styler.get_default_parameters(<span class="hljs-string">&quot;lineplot&quot;</span>)
+line_options.update(color=<span class="hljs-string">&quot;tab:blue&quot;</span>, marker=<span class="hljs-string">&quot;o&quot;</span>)
 
-<span class="hljs-comment"># Change the font</span>
-py_plt_styler().set_font(family=<span class="hljs-string">&quot;Arial&quot;</span>, weight=<span class="hljs-string">&quot;normal&quot;</span>).apply()
+fig, ax = plt.subplots(figsize=(<span class="hljs-number">6</span>, <span class="hljs-number">4</span>), layout=<span class="hljs-string">&quot;constrained&quot;</span>)
+ax.plot(x, y, label=<span class="hljs-string">&quot;Measurement&quot;</span>, **line_options)
+ax.<span class="hljs-built_in">set</span>(xlabel=<span class="hljs-string">&quot;Time (s)&quot;</span>, ylabel=<span class="hljs-string">&quot;Signal (a.u.)&quot;</span>, title=<span class="hljs-string">&quot;Example measurement&quot;</span>)
+ax.legend()
 
-<span class="hljs-comment"># Because the py_plt_styler is a singleton and the methods return the instance itself, you can chain the methods together for conveniently readable code:</span>
-py_plt_styler().set_stylesheet(<span class="hljs-string">&quot;dark&quot;</span>).set_font(family=<span class="hljs-string">&quot;Arial&quot;</span>, weight=<span class="hljs-string">&quot;normal&quot;</span>).apply()
-
-<span class="hljs-comment"># The py_plt_styler inclused default parameters for the following plot types:</span>
-<span class="hljs-comment"># - Line plots</span>
-<span class="hljs-comment"># - Scatter plots</span>
-<span class="hljs-comment"># - Box plots</span>
-<span class="hljs-comment"># - Histograms</span>
-
-lineplot_defaults = py_plt_styler().get_default_parameters(<span class="hljs-string">&quot;lineplot&quot;</span>)
-
-<span class="hljs-comment">## Example</span>
-<span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt
-<span class="hljs-keyword">from</span> py_plt_styler <span class="hljs-keyword">import</span> py_plt_styler
-
-<span class="hljs-comment"># Create sample data</span>
-x = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>]
-y = [<span class="hljs-number">1</span>, <span class="hljs-number">4</span>, <span class="hljs-number">9</span>, <span class="hljs-number">16</span>, <span class="hljs-number">25</span>]
-
-<span class="hljs-comment"># Apply the stylesheet BEFORE creating the plot</span>
-py_plt_styler().set_stylesheet(<span class="hljs-string">&quot;bright&quot;</span>).set_font(size=<span class="hljs-number">12</span>, weight=<span class="hljs-string">&quot;bold&quot;</span>).apply()
-
-<span class="hljs-comment"># Create a sample plot</span>
-fig, ax = plt.subplots(<span class="hljs-number">1</span>,<span class="hljs-number">1</span>, figsize=(<span class="hljs-number">8</span>, <span class="hljs-number">6</span>))
-
-<span class="hljs-comment"># plot the data using the default parameters for line plots</span>
-lineplot_defaults = py_plt_styler().get_default_parameters(<span class="hljs-string">&quot;lineplot&quot;</span>)
-ax.plot(x, y, **lineplot_defaults)
-
-<span class="hljs-comment"># apply labels and title</span>
-ax.set_title(<span class="hljs-string">&quot;Sample Plot&quot;</span>)
-ax.set_xlabel(<span class="hljs-string">&quot;X-axis&quot;</span>, fontsize=<span class="hljs-number">14</span>, fontweight=<span class="hljs-string">&#x27;bold&#x27;</span>)
-ax.set_ylabel(<span class="hljs-string">&quot;Y-axis&quot;</span>, fontsize=<span class="hljs-number">14</span>, fontweight=<span class="hljs-string">&#x27;bold&#x27;</span>)
-
+fig.savefig(<span class="hljs-string">&quot;measurement.png&quot;</span>, dpi=<span class="hljs-number">300</span>)
 plt.show()
 </code></pre>
+<p>This saves <code>measurement.png</code> in the working directory and displays the figure
+when a graphical backend is available.</p>
+<p>Keep the <code>styler</code> variable and reuse it. The class uses a shared instance, but
+calling <code>py_plt_styler()</code> again reinitializes its settings and reapplies the
+default style. The setters return the instance for chaining; <code>apply()</code> applies
+the settings and returns <code>None</code>.</p>
+<h3 id="choose-a-preset">Choose a preset</h3>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Matplotlib style</th>
+<th>Bundled font settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>default</code></td>
+<td><code>default</code></td>
+<td>DejaVu Sans, bold, 12 pt</td>
+</tr>
+<tr>
+<td><code>bright</code></td>
+<td><code>seaborn-v0_8-bright</code></td>
+<td>DejaVu Sans, bold, 12 pt</td>
+</tr>
+<tr>
+<td><code>dark</code></td>
+<td><code>dark_background</code></td>
+<td>DejaVu Sans, bold, 12 pt</td>
+</tr>
+</tbody>
+</table>
+<p>Using the instance from the previous example:</p>
+<pre><code class="language-python">styler.set_stylesheet(<span class="hljs-string">&quot;dark&quot;</span>).set_font(size=<span class="hljs-number">14</span>, weight=<span class="hljs-string">&quot;normal&quot;</span>).apply()
+</code></pre>
+<p>Create your next figure after this call. <code>apply()</code> resets Matplotlib's global
+style settings before applying the selected style and font, so apply any further
+<code>rcParams</code> customizations afterward. Styles affect subsequent plotting in the
+same Python process.</p>
+<h3 id="reuse-plot-defaults">Reuse plot defaults</h3>
+<p><code>get_default_parameters()</code> returns a fresh dictionary of keyword arguments:</p>
+<table>
+<thead>
+<tr>
+<th>Plot type</th>
+<th>Matplotlib method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lineplot</code></td>
+<td><code>ax.plot(...)</code></td>
+</tr>
+<tr>
+<td><code>scatterplot</code></td>
+<td><code>ax.scatter(...)</code></td>
+</tr>
+<tr>
+<td><code>histogram</code></td>
+<td><code>ax.hist(...)</code></td>
+</tr>
+<tr>
+<td><code>boxplot</code></td>
+<td><code>ax.boxplot(...)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Update the dictionary before unpacking it, as in the first example. The plot
+defaults are independent of the stylesheet: for a dark background, choose
+suitable line, marker, and edge colors explicitly. The current scatter defaults
+contain <code>c=&quot;T&quot;</code>, a placeholder that must be replaced with a valid color or an
+array of numeric values.</p>
+<h3 id="add-a-matching-colorbar">Add a matching colorbar</h3>
+<p>This complete example colors each point by temperature and adds a colorbar with
+the same colormap and data range:</p>
+<pre><code class="language-python"><span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt
+<span class="hljs-keyword">from</span> py_plt_styler <span class="hljs-keyword">import</span> py_plt_styler
+
+time = [<span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>]
+signal = [<span class="hljs-number">0.2</span>, <span class="hljs-number">0.8</span>, <span class="hljs-number">1.5</span>, <span class="hljs-number">2.1</span>, <span class="hljs-number">2.4</span>]
+temperature = [<span class="hljs-number">20</span>, <span class="hljs-number">22</span>, <span class="hljs-number">24</span>, <span class="hljs-number">26</span>, <span class="hljs-number">28</span>]
+
+styler = py_plt_styler()
+styler.set_stylesheet(<span class="hljs-string">&quot;bright&quot;</span>).set_font(size=<span class="hljs-number">12</span>, weight=<span class="hljs-string">&quot;normal&quot;</span>).apply()
+
+scatter_options = styler.get_default_parameters(<span class="hljs-string">&quot;scatterplot&quot;</span>)
+scatter_options.update(c=temperature, cmap=<span class="hljs-string">&quot;magma&quot;</span>, s=<span class="hljs-number">60</span>, alpha=<span class="hljs-number">1.0</span>)
+
+fig, ax = plt.subplots(figsize=(<span class="hljs-number">6</span>, <span class="hljs-number">4</span>), layout=<span class="hljs-string">&quot;constrained&quot;</span>)
+ax.scatter(time, signal, **scatter_options)
+styler.make_colorbar(temperature, ax=ax, cmap=<span class="hljs-string">&quot;magma&quot;</span>, label=<span class="hljs-string">&quot;Temperature (°C)&quot;</span>)
+ax.<span class="hljs-built_in">set</span>(xlabel=<span class="hljs-string">&quot;Time (s)&quot;</span>, ylabel=<span class="hljs-string">&quot;Signal (a.u.)&quot;</span>)
+plt.show()
+</code></pre>
+<p>For direct color generation, <code>make_RGB()</code> and <code>make_RGBA()</code> map numeric data to
+color arrays. <code>make_color_and_colorbar()</code> returns an RGBA array together with a
+colorbar.</p>
+<h2 id="custom-stylesheets">Custom stylesheets</h2>
+<p>A stylesheet is a JSON object with <code>style</code> and <code>font</code> entries. Save this as
+<code>my_style.json</code>:</p>
+<pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;style&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;default&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;font&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;family&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;DejaVu Sans&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;weight&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;normal&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;size&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">12</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+<p>Load it before creating a figure:</p>
+<pre><code class="language-python"><span class="hljs-keyword">from</span> py_plt_styler <span class="hljs-keyword">import</span> py_plt_styler
+
+styler = py_plt_styler()
+styler.set_stylesheet(<span class="hljs-string">&quot;my_style.json&quot;</span>).apply()
+</code></pre>
+<p>You can also pass the same structure as a Python dictionary to
+<code>set_stylesheet()</code>. The <code>style</code> entry selects a Matplotlib style; this wrapper
+format is different from a <code>.mplstyle</code> file. Use a font installed on your system.</p>
+<h2 id="development">Development</h2>
+<p>Install <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, then run:</p>
+<pre><code class="language-sh">git <span class="hljs-built_in">clone</span> https://github.com/Zatyrus/py-plt-styler.git
+<span class="hljs-built_in">cd</span> py-plt-styler
+uv <span class="hljs-built_in">sync</span>
+</code></pre>
+<p>This creates <code>.venv</code>, installs the package in editable mode, and includes the
+development dependency Ruff. Changes under <code>src/py_plt_styler/</code> are available
+without reinstalling. <code>uv sync</code> also updates <code>uv.lock</code> when it does not match the
+project metadata.</p>
+<p>Save a tutorial example as <code>example.py</code> in the project root and run it without
+manually activating the environment:</p>
+<pre><code class="language-sh">uv run python example.py
+</code></pre>
+<p>Check the source and build a wheel and source distribution:</p>
+<pre><code class="language-sh">uv run ruff check src
+uv build
+</code></pre>
+<p>Suggestions, bug reports, and contributions are welcome through
+<a href="https://github.com/Zatyrus/py-plt-styler/issues">issues</a> and pull requests.
+For plotting problems, include a small reproducible example and your Python,
+Matplotlib, and package versions.</p>
+<h2 id="license">License</h2>
+<p><code>py-plt-styler</code> is licensed under the <a href="LICENSE">Apache License 2.0</a>.</p>
 
             
             
