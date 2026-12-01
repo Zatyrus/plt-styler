@@ -484,8 +484,8 @@ wheels = [
 ]
 
 [[package]]
-name = "plt-styler"
-version = "0.0.12"
+name = "py-plt-styler"
+version = "0.0.15"
 source = { editable = "." }
 dependencies = [
     { name = "matplotlib" },
