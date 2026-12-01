@@ -1,7 +1,7 @@
 [project]
 name = "py-plt-styler"
 version = "0.0.15"
-description = "A collection of stylesheets and default values for Python matplotlib figures."
+description = "Consistent Matplotlib figures with reusable stylesheets, plot defaults, font controls, and colorbar helpers."
 readme = "README.md"
 authors = [
     { name = "Bela Vogler", email = "bela.vogler@uni-jena.de" }
